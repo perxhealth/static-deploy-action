@@ -1,9 +1,10 @@
 import assert from "assert"
 import fs from "fs"
-import { spawn } from "node:child_process"
 import { emojify } from "node-emoji"
 
 import * as core from "@actions/core"
+
+import { runCommand } from "./command"
 
 async function run(): Promise<void> {
   try {
@@ -55,35 +56,11 @@ async function run(): Promise<void> {
       ])
     })
   } catch (error) {
-    if (error instanceof Error) {
-      core.setFailed(error.message)
-    }
+    core.setFailed(error instanceof Error ? error.message : String(error))
   }
 }
 
-// Helper to shell out to AWS CLI with a Promise interface, and to
-// stream stdout progress
-type AWSCLIPromise = (service: string, args?: string[]) => Promise<void>
-
-const awscli: AWSCLIPromise = (service, args = []) => {
-  return new Promise((resolve, reject) => {
-    const spawned = spawn("aws", [service, ...args])
-
-    spawned.stdout.on("data", (data) => {
-      console.log(data.toString())
-    })
-    spawned.stderr.on("data", (data) => {
-      console.log(`error: ${data}`)
-    })
-
-    spawned.on("close", (code) => {
-      if (code === 0) {
-        resolve()
-      } else {
-        reject()
-      }
-    })
-  })
-}
+const awscli = (service: string, args: string[] = []): Promise<void> =>
+  runCommand("aws", [service, ...args])
 
 run()

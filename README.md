@@ -15,7 +15,7 @@ Add the following `step` to a GitHub Actions workflow.
 
 ```yaml
 - name: 🚀 Deploy
-  uses: perxhealth/static-deploy-action@v1
+  uses: perxhealth/static-deploy-action@v2
   with:
     from: dist/
     to: s3://your-s3-bucket-uri

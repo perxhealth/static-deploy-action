@@ -17,5 +17,5 @@ outputs:
   cloudfront-invalidation-id:
     description: ID returned by AWS when calling CreateInvalidation
 runs:
-  using: node16
+  using: node24
   main: dist/index.js
