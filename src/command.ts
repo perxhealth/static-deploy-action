@@ -1,6 +1,9 @@
 import { spawn } from "node:child_process"
 
-export function runCommand(command: string, args: string[] = []): Promise<void> {
+export function runCommand(
+  command: string,
+  args: string[] = [],
+): Promise<void> {
   return new Promise((resolve, reject) => {
     const spawned = spawn(command, args)
 
@@ -19,7 +22,11 @@ export function runCommand(command: string, args: string[] = []): Promise<void> 
       if (code === 0) {
         resolve()
       } else {
-        reject(new Error(`'${command} ${args.join(" ")}' failed with exit code ${code}`))
+        reject(
+          new Error(
+            `'${command} ${args.join(" ")}' failed with exit code ${code}`,
+          ),
+        )
       }
     })
   })
