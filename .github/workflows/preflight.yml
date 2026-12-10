@@ -12,14 +12,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Resolve versions
-        uses: perxhealth/tool-versions-action@v1
+        uses: perxhealth/tool-versions-action@280c2ba49a48765fa99b99358361a80b120d294b # v1
         id: versions
 
       - name: Node setup
-        uses: perxhealth/setup-pnpm-action@v3
+        uses: perxhealth/setup-pnpm-action@8df8ec41e231ad9c627177a8072dbf1f7ae793a2 # v3
         with:
           node-version: ${{ steps.versions.outputs.nodejs_version }}
           pnpm-version: ${{ steps.versions.outputs.pnpm_version }}
@@ -33,14 +33,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Resolve versions
-        uses: perxhealth/tool-versions-action@v1
+        uses: perxhealth/tool-versions-action@280c2ba49a48765fa99b99358361a80b120d294b # v1
         id: versions
 
       - name: Node setup
-        uses: perxhealth/setup-pnpm-action@v3
+        uses: perxhealth/setup-pnpm-action@8df8ec41e231ad9c627177a8072dbf1f7ae793a2 # v3
         with:
           node-version: ${{ steps.versions.outputs.nodejs_version }}
           pnpm-version: ${{ steps.versions.outputs.pnpm_version }}
@@ -54,14 +54,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Resolve versions
-        uses: perxhealth/tool-versions-action@v1
+        uses: perxhealth/tool-versions-action@280c2ba49a48765fa99b99358361a80b120d294b # v1
         id: versions
 
       - name: Node setup
-        uses: perxhealth/setup-pnpm-action@v3
+        uses: perxhealth/setup-pnpm-action@8df8ec41e231ad9c627177a8072dbf1f7ae793a2 # v3
         with:
           node-version: ${{ steps.versions.outputs.nodejs_version }}
           pnpm-version: ${{ steps.versions.outputs.pnpm_version }}
@@ -75,14 +75,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Resolve versions
-        uses: perxhealth/tool-versions-action@v1
+        uses: perxhealth/tool-versions-action@280c2ba49a48765fa99b99358361a80b120d294b # v1
         id: versions
 
       - name: Node setup
-        uses: perxhealth/setup-pnpm-action@v3
+        uses: perxhealth/setup-pnpm-action@8df8ec41e231ad9c627177a8072dbf1f7ae793a2 # v3
         with:
           node-version: ${{ steps.versions.outputs.nodejs_version }}
           pnpm-version: ${{ steps.versions.outputs.pnpm_version }}
